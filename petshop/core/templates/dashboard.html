@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Pet Shop Amigo Fiel{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">🏠 Dashboard</h1>
+        <p class="lead text-muted">Bem-vindo ao Pet Shop Amigo Fiel!</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Card: Produtos -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <h2 class="display-6 mb-3">📦</h2>
+                <h5 class="card-title">Produtos</h5>
+                <p class="card-text text-muted">Gerencie o catálogo de produtos e controle de estoque</p>
+                <div class="btn-group w-100" role="group">
+                    <a href="{% url 'produto_list' %}" class="btn btn-outline-primary btn-sm">Ver Lista</a>
+                    <a href="{% url 'produto_create' %}" class="btn btn-primary btn-sm">+ Novo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card: Clientes -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <h2 class="display-6 mb-3">👥</h2>
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text text-muted">Cadastre e gerencie informações dos clientes</p>
+                <div class="btn-group w-100" role="group">
+                    <a href="{% url 'cliente_list' %}" class="btn btn-outline-primary btn-sm">Ver Lista</a>
+                    <a href="{% url 'cliente_create' %}" class="btn btn-primary btn-sm">+ Novo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card: Vendas -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <h2 class="display-6 mb-3">💰</h2>
+                <h5 class="card-title">Vendas</h5>
+                <p class="card-text text-muted">Registre vendas e visualize histórico</p>
+                <div class="btn-group w-100" role="group">
+                    <a href="{% url 'venda_list' %}" class="btn btn-outline-primary btn-sm">Histórico</a>
+                    <a href="{% url 'venda_create' %}" class="btn btn-primary btn-sm">+ Venda</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Resumo rápido -->
+<div class="row g-4 mt-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card bg-light border-0">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Info Rápida</h6>
+                <p class="mb-1"><strong>Usuário:</strong> {{ user.first_name|default:user.username }}</p>
+                <p class="mb-0"><strong>Status:</strong> <span class="badge bg-success">Logado</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

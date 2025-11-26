@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registrar Venda - Pet Shop Amigo Fiel{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">💰 {{ titulo }}</h1>
+        <p class="text-muted">Os produtos são listados em ordem alfabética para facilitar a busca.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Campo: Cliente -->
+                    <div class="mb-3">
+                        <label for="id_cliente" class="form-label">Cliente *</label>
+                        {{ form.cliente }}
+                        {% if form.cliente.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.cliente.errors %}
+                            <small>{{ error }}</small><br>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo: Produto (em ordem alfabética) -->
+                    <div class="mb-3">
+                        <label for="id_produto" class="form-label">Produto *</label>
+                        <p class="small text-muted mb-2">
+                            Nota: Produtos ordenados alfabeticamente usando Insertion Sort
+                        </p>
+                        {{ form.produto }}
+                        {% if form.produto.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.produto.errors %}
+                            <small>{{ error }}</small><br>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo: Quantidade -->
+                    <div class="mb-3">
+                        <label for="id_quantidade" class="form-label">Quantidade *</label>
+                        {{ form.quantidade }}
+                        {% if form.quantidade.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.quantidade.errors %}
+                            <small>{{ error }}</small><br>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo: Data da Venda -->
+                    <div class="mb-3">
+                        <label for="id_data_venda" class="form-label">Data da Venda *</label>
+                        {{ form.data_venda }}
+                        {% if form.data_venda.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.data_venda.errors %}
+                            <small>{{ error }}</small><br>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            ✅ Registrar Venda
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Informações -->
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-header">
+                <h5 class="mb-0">ℹ️ Informações</h5>
+            </div>
+            <div class="card-body">
+                <p class="small mb-2">
+                    <strong>Importante:</strong> Verifique o estoque disponível antes de confirmar a venda.
+                </p>
+                <p class="small mb-2">
+                    Se o estoque for insuficiente, a venda será bloqueada automaticamente.
+                </p>
+                <hr>
+                <p class="small text-muted mb-0">
+                    <strong>Algoritmo de Ordenação:</strong> Insertion Sort
+                    (para ordenação alfabética de produtos)
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

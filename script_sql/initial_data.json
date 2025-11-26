@@ -1,0 +1,71 @@
+[
+  {
+    "model": "core.produto",
+    "pk": 1,
+    "fields": {
+      "nome": "Ração Premium Cães 15kg",
+      "categoria": "Alimentos",
+      "preco": "150.00",
+      "quantidade": 8,
+      "criado_em": "2025-01-01T10:00:00Z",
+      "atualizado_em": "2025-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 2,
+    "fields": {
+      "nome": "Coleira Ajustável",
+      "categoria": "Acessórios",
+      "preco": "35.50",
+      "quantidade": 3,
+      "criado_em": "2025-01-01T10:01:00Z",
+      "atualizado_em": "2025-01-01T10:01:00Z"
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 3,
+    "fields": {
+      "nome": "Brinquedo Mordedor",
+      "categoria": "Brinquedos",
+      "preco": "25.00",
+      "quantidade": 15,
+      "criado_em": "2025-01-01T10:02:00Z",
+      "atualizado_em": "2025-01-01T10:02:00Z"
+    }
+  },
+  {
+    "model": "core.cliente",
+    "pk": 1,
+    "fields": {
+      "nome": "João Silva",
+      "telefone": "11988776655",
+      "email": "joao.silva@email.com",
+      "criado_em": "2025-01-01T10:00:00Z",
+      "atualizado_em": "2025-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.cliente",
+    "pk": 2,
+    "fields": {
+      "nome": "Maria Santos",
+      "telefone": "11987654321",
+      "email": "maria.santos@email.com",
+      "criado_em": "2025-01-01T10:01:00Z",
+      "atualizado_em": "2025-01-01T10:01:00Z"
+    }
+  },
+  {
+    "model": "core.cliente",
+    "pk": 3,
+    "fields": {
+      "nome": "Carlos Oliveira",
+      "telefone": "11999998888",
+      "email": "carlos.oliveira@email.com",
+      "criado_em": "2025-01-01T10:02:00Z",
+      "atualizado_em": "2025-01-01T10:02:00Z"
+    }
+  }
+]

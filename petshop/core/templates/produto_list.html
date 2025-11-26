@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Produtos - Pet Shop Amigo Fiel{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">📦 Produtos</h1>
+    </div>
+    <div class="col-auto">
+        <a href="{% url 'produto_create' %}" class="btn btn-primary">+ Novo Produto</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+</div>
+
+<!-- Busca -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="get" class="input-group">
+            <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca }}">
+            <button class="btn btn-outline-secondary" type="submit">🔍 Buscar</button>
+            {% if busca %}
+            <a href="{% url 'produto_list' %}" class="btn btn-outline-secondary">Limpar</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<!-- Tabela de produtos -->
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr class="{% if produto.alerta_estoque %}table-warning alerta-estoque{% endif %}">
+                <td>#{{ produto.id }}</td>
+                <td>
+                    {% if produto.alerta_estoque %}
+                    <span title="Estoque baixo!" class="badge bg-warning me-2">⚠️</span>
+                    {% endif %}
+                    {{ produto.nome }}
+                </td>
+                <td>{{ produto.categoria }}</td>
+                <td>R$ {{ produto.preco|floatformat:2 }}</td>
+                <td>
+                    <span class="badge {% if produto.alerta_estoque %}bg-danger{% else %}bg-success{% endif %}">
+                        {{ produto.quantidade }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{% url 'produto_update' produto.id %}" class="btn btn-sm btn-warning">✏️ Editar</a>
+                    <a href="{% url 'produto_delete' produto.id %}" class="btn btn-sm btn-danger">🗑️ Deletar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">
+                    Nenhum produto encontrado.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Legenda de alertas -->
+<div class="alert alert-info mt-4">
+    <strong>ℹ️ Informação:</strong>
+    Produtos com estoque menor que 5 unidades são destacados com ⚠️ (alerta) e linha em amarelo.
+</div>
+{% endblock %}
